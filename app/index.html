@@ -5,216 +5,318 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Real Deal Friday — Black Friday 2026 Deal Finder</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f1115;color:#f2f2f2}
-header{background:#c8102e;padding:28px 20px;text-align:center}
-header h1{margin:0;font-size:32px}header p{margin:8px auto 0;max-width:640px;color:#ffe1e5}
-main{max-width:1080px;margin:0 auto;padding:20px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
-.controls input,.controls select{padding:10px 12px;border-radius:8px;border:1px solid #555;background:#1c1f26;color:#fff;font-size:15px}
-.controls input{flex:1;min-width:200px}
-#count{color:#bbb;margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.card{background:#1c1f26;border:1px solid #333;border-radius:12px;padding:16px}
-.card h3{margin:10px 0 4px;font-size:17px;line-height:1.3}
-.meta{color:#aaa;margin:0 0 8px}.price{font-size:16px;margin:8px 0}.sale{font-size:22px;font-weight:700;color:#7be495}.save{color:#ffd166}
-.checked{color:#999;font-size:13px}
-.badge{display:inline-block;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
-.badge.real{background:#1f7a3d}.badge.decent{background:#8a6d00}.badge.weak{background:#7a2a2a}
-.btn{display:inline-block;margin-top:10px;background:#c8102e;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600}
-.note{background:#1c1f26;border:1px solid #333;border-radius:12px;padding:16px;margin-top:24px;color:#ccc;line-height:1.5}
-footer{color:#999;text-align:center;padding:20px;font-size:13px}
-.empty{display:none;color:#bbb;text-align:center;padding:30px}
-@media(max-width:600px){header h1{font-size:24px}.controls input,.controls select{width:100%}}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #0f1115;
+    color: #f2f2f2;
+  }
+  header { background: #c8102e; padding: 28px 20px; text-align: center; }
+  header h1 { margin: 0; font-size: 32px; }
+  header p { margin: 8px auto 0; max-width: 640px; color: #ffe1e5; }
+  main { max-width: 1080px; margin: 0 auto; padding: 20px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 16px; }
+  .controls input, .controls select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #555;
+    background: #1c1f26;
+    color: #fff;
+    font-size: 15px;
+  }
+  .controls input { flex: 1; min-width: 200px; }
+  #count { color: #bbb; margin: 0 0 16px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: #1c1f26;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .card h3 { margin: 10px 0 4px; font-size: 17px; line-height: 1.3; }
+  .meta { color: #aaa; margin: 0 0 8px; }
+  .price { font-size: 16px; margin: 8px 0; }
+  .sale { font-size: 22px; font-weight: 700; color: #7be495; }
+  .save { color: #ffd166; }
+  .checked { color: #999; font-size: 13px; }
+  .badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge.real { background: #1f7a3d; }
+  .badge.decent { background: #8a6d00; }
+  .badge.weak { background: #7a2a2a; }
+  .btn {
+    display: inline-block;
+    margin-top: 10px;
+    background: #c8102e;
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .note {
+    background: #1c1f26;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 24px;
+    color: #ccc;
+    line-height: 1.5;
+  }
+  footer { color: #999; text-align: center; padding: 20px; font-size: 13px; }
+  .empty { display: none; color: #bbb; text-align: center; padding: 30px; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 24px; }
+    .controls input, .controls select { width: 100%; }
+  }
 </style>
 </head>
 <body>
-<header><h1>Real Deal Friday</h1><p>Black Friday &amp; Cyber Monday 2026 — 20 deals we checked ourselves on 28 November 2026. Every price below was shown by the store or a deal roundup that quoted the store; prices can change, so always re-check at the store before you buy.</p></header>
+<header>
+  <h1>Real Deal Friday</h1>
+  <p>Black Friday &amp; Cyber Monday 2026 — 20 deals we checked ourselves on 28 November 2026. Every price below was shown by the store or a deal roundup that quoted the store; prices can change, so always re-check at the store before you buy.</p>
+</header>
 <main>
-<div class="controls">
-<input id="q" type="search" placeholder="Search deals — try &quot;AirPods&quot;, &quot;TV&quot;, &quot;vacuum&quot;…" aria-label="Search deals">
-<select id="cat" aria-label="Filter by category"><option value="">All categories</option><option>Electronics</option><option>TV</option><option>Gaming</option><option>Home</option><option>Kitchen</option><option>Toys</option><option>Fashion</option></select>
-<select id="store" aria-label="Filter by store"><option value="">All stores</option><option>Amazon</option><option>Walmart</option><option>Best Buy</option><option>Target</option></select>
-<select id="disc" aria-label="Filter by discount"><option value="0">Any discount</option><option value="15">15% off or more</option><option value="30">30% off or more</option><option value="50">50% off or more</option></select>
-</div>
-<p id="count"></p>
-<div class="grid" id="grid">
-<article class="card" data-category="Electronics" data-store="Amazon" data-discount="40" data-name="apple airpods pro 3">
-<span class="badge real">REAL DEAL · 40% OFF</span>
-<h3>Apple AirPods Pro 3</h3>
-<p class="meta">Electronics · Amazon</p>
-<p class="price"><span class="sale">$149.00</span> <s>$249.00</s> <span class="save">Save $100.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026?utm_medium=trending_module" target="_blank" rel="noopener">View at Amazon &rarr;</a>
-</article>
-<article class="card" data-category="Electronics" data-store="Amazon" data-discount="32" data-name="samsung galaxy s26 ultra 256gb">
-<span class="badge real">REAL DEAL · 32% OFF</span>
-<h3>Samsung Galaxy S26 Ultra 256GB</h3>
-<p class="meta">Electronics · Amazon</p>
-<p class="price"><span class="sale">$949.99</span> <s>$1399.99</s> <span class="save">Save $450.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026?utm_medium=trending_module" target="_blank" rel="noopener">View at Amazon &rarr;</a>
-</article>
-<article class="card" data-category="Electronics" data-store="Best Buy" data-discount="19" data-name="apple macbook air 13-inch (m5)">
-<span class="badge decent">DECENT · 19% OFF</span>
-<h3>Apple MacBook Air 13-inch (M5)</h3>
-<p class="meta">Electronics · Best Buy</p>
-<p class="price"><span class="sale">$1049.00</span> <s>$1299.00</s> <span class="save">Save $250.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
-</article>
-<article class="card" data-category="Electronics" data-store="Best Buy" data-discount="44" data-name="hp omnibook 5 14-inch oled touchscreen laptop">
-<span class="badge real">REAL DEAL · 44% OFF</span>
-<h3>HP OmniBook 5 14-inch OLED touchscreen laptop</h3>
-<p class="meta">Electronics · Best Buy</p>
-<p class="price"><span class="sale">$449.99</span> <s>$799.99</s> <span class="save">Save $350.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
-</article>
-<article class="card" data-category="Electronics" data-store="Best Buy" data-discount="57" data-name="sony wh-1000xm5 noise-cancelling headphones">
-<span class="badge real">REAL DEAL · 57% OFF</span>
-<h3>Sony WH-1000XM5 noise-cancelling headphones</h3>
-<p class="meta">Electronics · Best Buy</p>
-<p class="price"><span class="sale">$169.99</span> <s>$398.00</s> <span class="save">Save $228.01</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
-</article>
-<article class="card" data-category="Electronics" data-store="Amazon" data-discount="67" data-name="amazon fire tv stick 4k">
-<span class="badge real">REAL DEAL · 67% OFF</span>
-<h3>Amazon Fire TV Stick 4K</h3>
-<p class="meta">Electronics · Amazon</p>
-<p class="price"><span class="sale">$19.99</span> <s>$59.99</s> <span class="save">Save $40.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026?utm_medium=trending_module" target="_blank" rel="noopener">View at Amazon &rarr;</a>
-</article>
-<article class="card" data-category="Electronics" data-store="Amazon" data-discount="35" data-name="amazon kindle paperwhite 16gb">
-<span class="badge real">REAL DEAL · 35% OFF</span>
-<h3>Amazon Kindle Paperwhite 16GB</h3>
-<p class="meta">Electronics · Amazon</p>
-<p class="price"><span class="sale">$129.99</span> <s>$199.99</s> <span class="save">Save $70.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026?utm_medium=trending_module" target="_blank" rel="noopener">View at Amazon &rarr;</a>
-</article>
-<article class="card" data-category="TV" data-store="Best Buy" data-discount="51" data-name="tcl 65-inch 4k fire tv">
-<span class="badge real">REAL DEAL · 51% OFF</span>
-<h3>TCL 65-inch 4K Fire TV</h3>
-<p class="meta">TV · Best Buy</p>
-<p class="price"><span class="sale">$229.99</span> <s>$469.99</s> <span class="save">Save $240.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
-</article>
-<article class="card" data-category="TV" data-store="Best Buy" data-discount="68" data-name="hisense 98-inch qd5 tv">
-<span class="badge real">REAL DEAL · 68% OFF</span>
-<h3>Hisense 98-inch QD5 TV</h3>
-<p class="meta">TV · Best Buy</p>
-<p class="price"><span class="sale">$799.99</span> <s>$2499.99</s> <span class="save">Save $1700.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
-</article>
-<article class="card" data-category="TV" data-store="Best Buy" data-discount="48" data-name="lg 65-inch c6 oled tv">
-<span class="badge real">REAL DEAL · 48% OFF</span>
-<h3>LG 65-inch C6 OLED TV</h3>
-<p class="meta">TV · Best Buy</p>
-<p class="price"><span class="sale">$1399.99</span> <s>$2699.99</s> <span class="save">Save $1300.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
-</article>
-<article class="card" data-category="TV" data-store="Walmart" data-discount="43" data-name="hisense 65-inch h5r1 4k roku tv">
-<span class="badge real">REAL DEAL · 43% OFF</span>
-<h3>Hisense 65-inch H5R1 4K Roku TV</h3>
-<p class="meta">TV · Walmart</p>
-<p class="price"><span class="sale">$228.00</span> <s>$398.00</s> <span class="save">Save $170.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
-</article>
-<article class="card" data-category="Gaming" data-store="Walmart" data-discount="9" data-name="nintendo switch 2 + mario kart world bundle">
-<span class="badge weak">WEAK DEAL · 9% OFF</span>
-<h3>Nintendo Switch 2 + Mario Kart World bundle</h3>
-<p class="meta">Gaming · Walmart</p>
-<p class="price"><span class="sale">$499.00</span> <s>$549.99</s> <span class="save">Save $50.99</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
-</article>
-<article class="card" data-category="Gaming" data-store="Walmart" data-discount="15" data-name="meta quest 3s 128gb">
-<span class="badge decent">DECENT · 15% OFF</span>
-<h3>Meta Quest 3S 128GB</h3>
-<p class="meta">Gaming · Walmart</p>
-<p class="price"><span class="sale">$297.00</span> <s>$349.99</s> <span class="save">Save $52.99</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
-</article>
-<article class="card" data-category="Electronics" data-store="Walmart" data-discount="67" data-name="beats studio pro headphones">
-<span class="badge real">REAL DEAL · 67% OFF</span>
-<h3>Beats Studio Pro headphones</h3>
-<p class="meta">Electronics · Walmart</p>
-<p class="price"><span class="sale">$99.00</span> <s>$299.00</s> <span class="save">Save $200.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
-</article>
-<article class="card" data-category="Home" data-store="Walmart" data-discount="55" data-name="dyson v9 motorbar cordless vacuum">
-<span class="badge real">REAL DEAL · 55% OFF</span>
-<h3>Dyson V9 Motorbar cordless vacuum</h3>
-<p class="meta">Home · Walmart</p>
-<p class="price"><span class="sale">$270.00</span> <s>$600.00</s> <span class="save">Save $330.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
-</article>
-<article class="card" data-category="Home" data-store="Walmart" data-discount="62" data-name="shark detect lift-away adv upright vacuum">
-<span class="badge real">REAL DEAL · 62% OFF</span>
-<h3>Shark Detect Lift-Away ADV upright vacuum</h3>
-<p class="meta">Home · Walmart</p>
-<p class="price"><span class="sale">$144.00</span> <s>$379.99</s> <span class="save">Save $235.99</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
-</article>
-<article class="card" data-category="Kitchen" data-store="Walmart" data-discount="47" data-name="ninja slushi 96-oz frozen drink machine">
-<span class="badge real">REAL DEAL · 47% OFF</span>
-<h3>Ninja SLUSHi 96-oz frozen drink machine</h3>
-<p class="meta">Kitchen · Walmart</p>
-<p class="price"><span class="sale">$169.00</span> <s>$319.00</s> <span class="save">Save $150.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
-</article>
-<article class="card" data-category="Electronics" data-store="Target" data-discount="16" data-name="apple ipad 11-inch (a16, 128gb)">
-<span class="badge decent">DECENT · 16% OFF</span>
-<h3>Apple iPad 11-inch (A16, 128GB)</h3>
-<p class="meta">Electronics · Target</p>
-<p class="price"><span class="sale">$379.99</span> <s>$449.99</s> <span class="save">Save $70.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://corporate.target.com/press/release/2026/11/target-announces-black-friday-deals-and-giveaways-to-help-families-save-big-on-gifts-they-ll-love-to" target="_blank" rel="noopener">View at Target &rarr;</a>
-</article>
-<article class="card" data-category="Toys" data-store="Amazon" data-discount="30" data-name="lego creator 3-in-1 t. rex">
-<span class="badge real">REAL DEAL · 30% OFF</span>
-<h3>LEGO Creator 3-in-1 T. rex</h3>
-<p class="meta">Toys · Amazon</p>
-<p class="price"><span class="sale">$41.99</span> <s>$59.99</s> <span class="save">Save $18.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026?utm_medium=trending_module" target="_blank" rel="noopener">View at Amazon &rarr;</a>
-</article>
-<article class="card" data-category="Fashion" data-store="Walmart" data-discount="50" data-name="crocs adult baya clogs">
-<span class="badge real">REAL DEAL · 50% OFF</span>
-<h3>Crocs Adult Baya Clogs</h3>
-<p class="meta">Fashion · Walmart</p>
-<p class="price"><span class="sale">$24.99</span> <s>$49.99</s> <span class="save">Save $25.00</span></p>
-<p class="checked">Price checked 2026-11-28 07:40 UTC</p>
-<a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
-</article>
-</div>
-<p class="empty" id="empty">No deals match your search. Try clearing a filter.</p>
-<section class="note"><h2>How to read a deal</h2>
-<p><strong>REAL DEAL (30% off or more)</strong> — a big cut from the usual price we verified. <strong>DECENT (15–29%)</strong> — a genuine saving, but not a blowout. <strong>WEAK DEAL (under 15%)</strong> — the price barely moved; only buy it if you wanted it anyway. One deal here is weak on purpose: the Nintendo Switch 2 bundle is only 9% off, and we flag it as such instead of dressing it up.</p>
-<p>“View at” links open each store’s Black Friday sale page, where the product is listed. We link to the store sale page rather than guessing individual product URLs. Prices were checked 28 November 2026, 07:40 UTC. This site makes no network requests of its own and works offline from its files.</p></section>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search deals — try &quot;AirPods&quot;, &quot;TV&quot;, &quot;vacuum&quot;…" aria-label="Search deals">
+    <select id="cat" aria-label="Filter by category">
+      <option value="">All categories</option>
+      <option>Electronics</option>
+      <option>TV</option>
+      <option>Gaming</option>
+      <option>Home</option>
+      <option>Kitchen</option>
+      <option>Toys</option>
+      <option>Fashion</option>
+    </select>
+    <select id="store" aria-label="Filter by store">
+      <option value="">All stores</option>
+      <option>Amazon</option>
+      <option>Walmart</option>
+      <option>Best Buy</option>
+      <option>Target</option>
+    </select>
+    <select id="disc" aria-label="Filter by discount">
+      <option value="0">Any discount</option>
+      <option value="15">15% off or more</option>
+      <option value="30">30% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+  </div>
+  <p id="count"></p>
+  <div class="grid" id="grid">
+    <article class="card" data-category="Electronics" data-store="Amazon" data-discount="40" data-name="apple airpods pro 3">
+      <span class="badge real">REAL DEAL · 40% OFF</span>
+      <h3>Apple AirPods Pro 3</h3>
+      <p class="meta">Electronics · Amazon</p>
+      <p class="price"><span class="sale">$149.00</span> <s>$249.00</s> <span class="save">Save $100.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026?utm_medium=trending_module" target="_blank" rel="noopener">View at Amazon &rarr;</a>
+    </article>
+    <article class="card" data-category="Electronics" data-store="Amazon" data-discount="32" data-name="samsung galaxy s26 ultra 256gb">
+      <span class="badge real">REAL DEAL · 32% OFF</span>
+      <h3>Samsung Galaxy S26 Ultra 256GB</h3>
+      <p class="meta">Electronics · Amazon</p>
+      <p class="price"><span class="sale">$949.99</span> <s>$1399.99</s> <span class="save">Save $450.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026?utm_medium=trending_module" target="_blank" rel="noopener">View at Amazon &rarr;</a>
+    </article>
+    <article class="card" data-category="Electronics" data-store="Best Buy" data-discount="19" data-name="apple macbook air 13-inch (m5)">
+      <span class="badge decent">DECENT · 19% OFF</span>
+      <h3>Apple MacBook Air 13-inch (M5)</h3>
+      <p class="meta">Electronics · Best Buy</p>
+      <p class="price"><span class="sale">$1049.00</span> <s>$1299.00</s> <span class="save">Save $250.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
+    </article>
+    <article class="card" data-category="Electronics" data-store="Best Buy" data-discount="44" data-name="hp omnibook 5 14-inch oled touchscreen laptop">
+      <span class="badge real">REAL DEAL · 44% OFF</span>
+      <h3>HP OmniBook 5 14-inch OLED touchscreen laptop</h3>
+      <p class="meta">Electronics · Best Buy</p>
+      <p class="price"><span class="sale">$449.99</span> <s>$799.99</s> <span class="save">Save $350.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
+    </article>
+    <article class="card" data-category="Electronics" data-store="Best Buy" data-discount="57" data-name="sony wh-1000xm5 noise-cancelling headphones">
+      <span class="badge real">REAL DEAL · 57% OFF</span>
+      <h3>Sony WH-1000XM5 noise-cancelling headphones</h3>
+      <p class="meta">Electronics · Best Buy</p>
+      <p class="price"><span class="sale">$169.99</span> <s>$398.00</s> <span class="save">Save $228.01</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
+    </article>
+    <article class="card" data-category="Electronics" data-store="Amazon" data-discount="67" data-name="amazon fire tv stick 4k">
+      <span class="badge real">REAL DEAL · 67% OFF</span>
+      <h3>Amazon Fire TV Stick 4K</h3>
+      <p class="meta">Electronics · Amazon</p>
+      <p class="price"><span class="sale">$19.99</span> <s>$59.99</s> <span class="save">Save $40.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026?utm_medium=trending_module" target="_blank" rel="noopener">View at Amazon &rarr;</a>
+    </article>
+    <article class="card" data-category="Electronics" data-store="Amazon" data-discount="35" data-name="amazon kindle paperwhite 16gb">
+      <span class="badge real">REAL DEAL · 35% OFF</span>
+      <h3>Amazon Kindle Paperwhite 16GB</h3>
+      <p class="meta">Electronics · Amazon</p>
+      <p class="price"><span class="sale">$129.99</span> <s>$199.99</s> <span class="save">Save $70.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026?utm_medium=trending_module" target="_blank" rel="noopener">View at Amazon &rarr;</a>
+    </article>
+    <article class="card" data-category="TV" data-store="Best Buy" data-discount="51" data-name="tcl 65-inch 4k fire tv">
+      <span class="badge real">REAL DEAL · 51% OFF</span>
+      <h3>TCL 65-inch 4K Fire TV</h3>
+      <p class="meta">TV · Best Buy</p>
+      <p class="price"><span class="sale">$229.99</span> <s>$469.99</s> <span class="save">Save $240.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
+    </article>
+    <article class="card" data-category="TV" data-store="Best Buy" data-discount="68" data-name="hisense 98-inch qd5 tv">
+      <span class="badge real">REAL DEAL · 68% OFF</span>
+      <h3>Hisense 98-inch QD5 TV</h3>
+      <p class="meta">TV · Best Buy</p>
+      <p class="price"><span class="sale">$799.99</span> <s>$2499.99</s> <span class="save">Save $1700.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
+    </article>
+    <article class="card" data-category="TV" data-store="Best Buy" data-discount="48" data-name="lg 65-inch c6 oled tv">
+      <span class="badge real">REAL DEAL · 48% OFF</span>
+      <h3>LG 65-inch C6 OLED TV</h3>
+      <p class="meta">TV · Best Buy</p>
+      <p class="price"><span class="sale">$1399.99</span> <s>$2699.99</s> <span class="save">Save $1300.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://corporate.bestbuy.com/2026/black-friday-sale-deals" target="_blank" rel="noopener">View at Best Buy &rarr;</a>
+    </article>
+    <article class="card" data-category="TV" data-store="Walmart" data-discount="43" data-name="hisense 65-inch h5r1 4k roku tv">
+      <span class="badge real">REAL DEAL · 43% OFF</span>
+      <h3>Hisense 65-inch H5R1 4K Roku TV</h3>
+      <p class="meta">TV · Walmart</p>
+      <p class="price"><span class="sale">$228.00</span> <s>$398.00</s> <span class="save">Save $170.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
+    </article>
+    <article class="card" data-category="Gaming" data-store="Walmart" data-discount="9" data-name="nintendo switch 2 + mario kart world bundle">
+      <span class="badge weak">WEAK DEAL · 9% OFF</span>
+      <h3>Nintendo Switch 2 + Mario Kart World bundle</h3>
+      <p class="meta">Gaming · Walmart</p>
+      <p class="price"><span class="sale">$499.00</span> <s>$549.99</s> <span class="save">Save $50.99</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
+    </article>
+    <article class="card" data-category="Gaming" data-store="Walmart" data-discount="15" data-name="meta quest 3s 128gb">
+      <span class="badge decent">DECENT · 15% OFF</span>
+      <h3>Meta Quest 3S 128GB</h3>
+      <p class="meta">Gaming · Walmart</p>
+      <p class="price"><span class="sale">$297.00</span> <s>$349.99</s> <span class="save">Save $52.99</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
+    </article>
+    <article class="card" data-category="Electronics" data-store="Walmart" data-discount="67" data-name="beats studio pro headphones">
+      <span class="badge real">REAL DEAL · 67% OFF</span>
+      <h3>Beats Studio Pro headphones</h3>
+      <p class="meta">Electronics · Walmart</p>
+      <p class="price"><span class="sale">$99.00</span> <s>$299.00</s> <span class="save">Save $200.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
+    </article>
+    <article class="card" data-category="Home" data-store="Walmart" data-discount="55" data-name="dyson v9 motorbar cordless vacuum">
+      <span class="badge real">REAL DEAL · 55% OFF</span>
+      <h3>Dyson V9 Motorbar cordless vacuum</h3>
+      <p class="meta">Home · Walmart</p>
+      <p class="price"><span class="sale">$270.00</span> <s>$600.00</s> <span class="save">Save $330.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
+    </article>
+    <article class="card" data-category="Home" data-store="Walmart" data-discount="62" data-name="shark detect lift-away adv upright vacuum">
+      <span class="badge real">REAL DEAL · 62% OFF</span>
+      <h3>Shark Detect Lift-Away ADV upright vacuum</h3>
+      <p class="meta">Home · Walmart</p>
+      <p class="price"><span class="sale">$144.00</span> <s>$379.99</s> <span class="save">Save $235.99</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
+    </article>
+    <article class="card" data-category="Kitchen" data-store="Walmart" data-discount="47" data-name="ninja slushi 96-oz frozen drink machine">
+      <span class="badge real">REAL DEAL · 47% OFF</span>
+      <h3>Ninja SLUSHi 96-oz frozen drink machine</h3>
+      <p class="meta">Kitchen · Walmart</p>
+      <p class="price"><span class="sale">$169.00</span> <s>$319.00</s> <span class="save">Save $150.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
+    </article>
+    <article class="card" data-category="Electronics" data-store="Target" data-discount="16" data-name="apple ipad 11-inch (a16, 128gb)">
+      <span class="badge decent">DECENT · 16% OFF</span>
+      <h3>Apple iPad 11-inch (A16, 128GB)</h3>
+      <p class="meta">Electronics · Target</p>
+      <p class="price"><span class="sale">$379.99</span> <s>$449.99</s> <span class="save">Save $70.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://corporate.target.com/press/release/2026/11/target-announces-black-friday-deals-and-giveaways-to-help-families-save-big-on-gifts-they-ll-love-to" target="_blank" rel="noopener">View at Target &rarr;</a>
+    </article>
+    <article class="card" data-category="Toys" data-store="Amazon" data-discount="30" data-name="lego creator 3-in-1 t. rex">
+      <span class="badge real">REAL DEAL · 30% OFF</span>
+      <h3>LEGO Creator 3-in-1 T. rex</h3>
+      <p class="meta">Toys · Amazon</p>
+      <p class="price"><span class="sale">$41.99</span> <s>$59.99</s> <span class="save">Save $18.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.aboutamazon.com/news/retail/amazon-black-friday-cyber-monday-deals-2026?utm_medium=trending_module" target="_blank" rel="noopener">View at Amazon &rarr;</a>
+    </article>
+    <article class="card" data-category="Fashion" data-store="Walmart" data-discount="50" data-name="crocs adult baya clogs">
+      <span class="badge real">REAL DEAL · 50% OFF</span>
+      <h3>Crocs Adult Baya Clogs</h3>
+      <p class="meta">Fashion · Walmart</p>
+      <p class="price"><span class="sale">$24.99</span> <s>$49.99</s> <span class="save">Save $25.00</span></p>
+      <p class="checked">Price checked 2026-11-28 07:40 UTC</p>
+      <a class="btn" href="https://www.walmart.com/shop/deals/top100?athAsset=eyJhdGhjcGlkIjoiNjhhYTgzY2ItYTFjZi00N2UxLTk5NmQtYmU1YTZiMDNkNmM4IiwiYXRoZWUiOnsiYSI6MjMuMCwiYiI6MTIzOC4wLCJ3IjowLjAxOTQwODI1MDI2MTkyNzQ2fX0=&athena=true" target="_blank" rel="noopener">View at Walmart &rarr;</a>
+    </article>
+  </div>
+  <p class="empty" id="empty">No deals match your search. Try clearing a filter.</p>
+  <section class="note">
+    <h2>How to read a deal</h2>
+    <p><strong>REAL DEAL (30% off or more)</strong> — a big cut from the usual price we verified. <strong>DECENT (15–29%)</strong> — a genuine saving, but not a blowout. <strong>WEAK DEAL (under 15%)</strong> — the price barely moved; only buy it if you wanted it anyway. One deal here is weak on purpose: the Nintendo Switch 2 bundle is only 9% off, and we flag it as such instead of dressing it up.</p>
+    <p>“View at” links open each store’s Black Friday sale page, where the product is listed. We link to the store sale page rather than guessing individual product URLs. Prices were checked 28 November 2026, 07:40 UTC. This site makes no network requests of its own and works offline from its files.</p>
+  </section>
 </main>
 <footer>Real Deal Friday · Black Friday 27 Nov – Cyber Monday 30 Nov 2026 · Prices checked 28 Nov 2026, 07:40 UTC · Not affiliated with Amazon, Walmart, Best Buy or Target.</footer>
 <script>
-const q=document.getElementById('q'),cat=document.getElementById('cat'),store=document.getElementById('store'),disc=document.getElementById('disc'),grid=document.getElementById('grid'),count=document.getElementById('count'),empty=document.getElementById('empty');
-function apply(){let n=0;const cards=grid.querySelectorAll('.card');cards.forEach(c=>{const ok=(c.dataset.name.includes(q.value.trim().toLowerCase()))&&(!cat.value||c.dataset.category===cat.value)&&(!store.value||c.dataset.store===store.value)&&(Number(c.dataset.discount)>=Number(disc.value));c.style.display=ok?'':'none';if(ok)n++;});count.textContent=n+' of 20 deals shown';empty.style.display=n?'none':'block';}
-[q,cat,store,disc].forEach(el=>el.addEventListener('input',apply));
-const params=new URLSearchParams(location.search);
-if(params.get('q'))q.value=params.get('q');
-if(params.get('cat'))cat.value=params.get('cat');
-if(params.get('store'))store.value=params.get('store');
-if(params.get('disc'))disc.value=params.get('disc');
-apply();
+  const q = document.getElementById('q');
+  const cat = document.getElementById('cat');
+  const store = document.getElementById('store');
+  const disc = document.getElementById('disc');
+  const grid = document.getElementById('grid');
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+
+  function apply() {
+    let n = 0;
+    const cards = grid.querySelectorAll('.card');
+    cards.forEach(c => {
+      const ok =
+        c.dataset.name.includes(q.value.trim().toLowerCase()) &&
+        (!cat.value || c.dataset.category === cat.value) &&
+        (!store.value || c.dataset.store === store.value) &&
+        (Number(c.dataset.discount) >= Number(disc.value));
+      c.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    count.textContent = n + ' of 20 deals shown';
+    empty.style.display = n ? 'none' : 'block';
+  }
+
+  [q, cat, store, disc].forEach(el => el.addEventListener('input', apply));
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q');
+  if (params.get('cat')) cat.value = params.get('cat');
+  if (params.get('store')) store.value = params.get('store');
+  if (params.get('disc')) disc.value = params.get('disc');
+  apply();
 </script>
 </body>
 </html>

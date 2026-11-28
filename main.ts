@@ -9,7 +9,7 @@
 //
 // Run it:  mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -30,4 +30,12 @@ writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
-console.log(`Wrote the site to ${out}`);
+
+// Verify the hand-in is complete before reporting success: the site, its
+// screenshots and the dossier must all be present in the output directory.
+const deals = JSON.parse(readFileSync(join(out, 'app', 'deals.json'), 'utf8'));
+const shots = readdirSync(join(out, 'screenshots'));
+if (!existsSync(join(out, 'dossier.json')) || !Array.isArray(deals) || deals.length === 0 || shots.length === 0) {
+  throw new Error('incomplete output: site, dossier or screenshots missing');
+}
+console.log(`Wrote the site to ${out} (${deals.length} deals, ${shots.length} screenshots)`);
